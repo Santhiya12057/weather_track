@@ -23,6 +23,10 @@ export default function Login() {
       setError("Email and password are required.");
       return;
     }
+    if (mode === "register" && password.length < 6) {
+      setError("Password must be at least 6 characters.");
+      return;
+    }
 
     setSubmitting(true);
     const res =
@@ -151,7 +155,7 @@ export default function Login() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder={mode === "register" ? "Minimum 6 characters" : "••••••••"}
                   className="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600/25 focus:border-teal-600"
                 />
               </div>

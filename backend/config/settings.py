@@ -117,6 +117,10 @@ CORS_ALLOWED_ORIGINS = _env_list(
     ],
 )
 
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://.*\.vercel\.app$",
+]
+
 # Cache for geocoding, weather batches, and interactive slider recalculation
 CACHES = {
     "default": {
